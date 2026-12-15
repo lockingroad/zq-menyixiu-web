@@ -41,6 +41,7 @@ export const metadata = {
   },
   other: {
     'baidu-site-verification': 'codeva-aJGTvIXgvj',
+    'bytedance-verification-code': '6Hggu6z0TXNjlyL5IuM/',
   },
 };
 
