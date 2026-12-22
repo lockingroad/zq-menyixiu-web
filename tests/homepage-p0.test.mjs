@@ -40,9 +40,10 @@ test('P0 品牌、响应口径与服务承诺由统一配置提供', () => {
   }
 });
 
-test('首页优先展示全部九篇视频 FAQ，并保留三类高频故障入口', async () => {
+test('首页优先展示全部视频 FAQ，并保留三类高频故障入口', async () => {
   assert.deepEqual(HOME_FAQ_SLUGS, [
     'phone-app-433mhz-roller-door',
+    'roller-door-obstacle-damage',
     'roller-door-obstacle-motor-spinning',
     'roller-door-controller-plug-mistakes',
     'roller-door-motor-brake-freezing',
@@ -61,19 +62,13 @@ test('首页优先展示全部九篇视频 FAQ，并保留三类高频故障入�
     assert.ok(existsSync(faqPath), `FAQ 内容不存在：${slug}`);
   }
 
-  const homepageVideoPosts = await Promise.all(
-    HOME_FAQ_SLUGS.slice(0, 9).map((slug) => getPostData(slug)),
-  );
-  assert.ok(homepageVideoPosts.every((post) => post.video?.src));
-
   const allFaqSlugs = readdirSync(`${projectRoot}/content/faq`)
     .filter((fileName) => fileName.endsWith('.md'))
     .map((fileName) => fileName.replace(/\.md$/, ''));
   const allPosts = await Promise.all(allFaqSlugs.map((slug) => getPostData(slug)));
   const allVideoSlugs = allPosts.filter((post) => post.video?.src).map((post) => post.slug);
 
-  assert.equal(allVideoSlugs.length, 9);
-  assert.ok(allVideoSlugs.every((slug) => HOME_FAQ_SLUGS.includes(slug)));
+  assert.deepEqual(HOME_FAQ_SLUGS.slice(0, -3).sort(), allVideoSlugs.sort());
 
   const homeSource = readProjectFile('src/app/page.js');
   assert.match(homeSource, /home-faq-video-tag/);
@@ -126,10 +121,10 @@ test('公开源码不再声明旧时效、免费上门或全天营业', () => {
 
 test('移动拨号栏按 Hero 可见状态控制，遥控口稿使用统一响应口径', () => {
   const callBarSource = readProjectFile('src/components/MobileCallBar.js');
-  const remoteScript = readFileSync(
-    new URL('../../../content/遥控4.0/遥控4.0内容.md', import.meta.url),
-    'utf8',
-  );
+  const archive = new URL('../../../content/', import.meta.url);
+  const folders = readdirSync(archive).filter(name => /^遥控4\.0(?:-\d{4}-\d{2}-\d{2})?$/.test(name));
+  assert.equal(folders.length, 1, '主仓应有唯一一份遥控 4.0 归档');
+  const remoteScript = readFileSync(new URL(`${folders[0]}/遥控4.0内容.md`, archive), 'utf8');
 
   assert.match(callBarSource, /IntersectionObserver/);
   assert.match(callBarSource, /document\.getElementById\('hero'\)/);
