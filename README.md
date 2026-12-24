@@ -42,6 +42,10 @@ npm run build
 npm run start
 ```
 
+### SEO 回归检查
+
+完成生产构建后，在一个终端运行 `npm run start -- --hostname 127.0.0.1 --port 3461`，另一个终端运行 `npm run check:seo`。脚本会验证无效 FAQ 返回 404 和 noindex，并逐页核对站点地图、规范链接、标题、分享图和相关链接。正式发布后可执行 `npm run check:seo -- --production` 检查线上版本。两条检查命令都只读取网页。
+
 ## 项目结构
 
 ```text

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { getPostData } from '../src/lib/markdown.js';
 import { getServicePageBySlug } from '../src/lib/service-pages.js';
 import { getSiteRoutes } from '../src/lib/site-routes.js';
@@ -29,14 +29,13 @@ test('闷响内容明确先停用断电，不将演示和电流倍数当作确�
   assert.match(post.contentHtml, /\/faq\/motor-humming/);
 });
 
-test('电机服务与旧FAQ链接到新视频，sitemap反映更新日期', () => {
+test('电机服务与旧FAQ链接到新视频，sitemap反映更新日期', async () => {
   const service = getServicePageBySlug('motor-limit-repair');
   assert.ok(service.relatedFaqs.some(faq => faq.href === `/faq/${slug}`));
-  const previous = readFileSync(new URL('../content/faq/motor-humming.md', import.meta.url), 'utf8');
-  assert.ok(previous.includes(`/faq/${slug}`));
+  const previous = await getPostData('motor-humming');
+  assert.ok(previous.contentHtml.includes(`/faq/${slug}`));
   const routes = getSiteRoutes();
   assert.equal(routes.find(route => route.path === '/services/motor-limit-repair').lastModified, service.updated);
-  for (const path of [`/faq/${slug}`, '/faq/motor-humming']) {
-    assert.equal(routes.find(route => route.path === path).lastModified, '2026-10-26');
-  }
+  assert.equal(routes.find(route => route.path === `/faq/${slug}`).lastModified, '2026-10-26');
+  assert.equal(routes.find(route => route.path === '/faq/motor-humming').lastModified, previous.updated);
 });

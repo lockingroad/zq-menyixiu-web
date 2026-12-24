@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { getPostData } from '../src/lib/markdown.js';
+import { getPostData, normalizePostMetadata } from '../src/lib/markdown.js';
 import { getSiteRoutes } from '../src/lib/site-routes.js';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -63,8 +63,8 @@ test('遥控 2.1 FAQ 提供可验证的视频证据、数据快照与安全边�
   assert.ok(post.images.every((image) => image.alt && image.caption));
 });
 
-test('旧 FAQ 在未声明 P1 字段时保持兼容默认值', async () => {
-  const post = await getPostData('rail-rust');
+test('旧 FAQ 在未声明 P1 字段时保持兼容默认值', () => {
+  const post = normalizePostMetadata({ date: '2025-12-18', excerpt: '卷帘门轨道有锈斑。' });
 
   assert.equal(post.updated, post.date);
   assert.equal(post.sourceUrl, null);

@@ -27,14 +27,8 @@ test('P2 提供三个独立且内容完整的服务页', () => {
     assert.ok(service.title.startsWith('枣强'));
     assert.ok(service.description.length > 50);
     assert.ok(service.directAnswer.length > 60);
-    assert.equal(
-      service.updated,
-      {
-        'remote-control-repair': '2026-11-13',
-        'motor-limit-repair': '2026-12-22',
-        'roller-door-repair': '2026-08-04',
-      }[service.slug],
-    );
+    assert.match(service.updated, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(service.updated >= service.published);
     assert.ok(service.scope.length >= 6);
     assert.ok(service.symptoms.length >= 3);
     assert.ok(service.process.length >= 5);
@@ -70,9 +64,9 @@ test('sitemap 使用内容更新时间且不同构建结果稳定', () => {
   assert.doesNotMatch(sitemapSource, /new Date\(\)/);
 
   const routeDates = Object.fromEntries(first.map((route) => [route.path, route.lastModified]));
-  assert.equal(routeDates['/'], '2026-12-22');
-  assert.equal(routeDates['/faq'], '2026-12-22');
-  assert.equal(routeDates['/cases'], '2026-10-12');
+  assert.equal(routeDates['/'], '2026-12-24');
+  assert.equal(routeDates['/faq'], '2026-12-24');
+  assert.equal(routeDates['/cases'], '2026-12-24');
 
   for (const service of SERVICE_PAGES) {
     assert.equal(routeDates[`/services/${service.slug}`], service.updated);

@@ -6,6 +6,12 @@ import html from 'remark-html';
 
 const postsDirectory = path.join(process.cwd(), 'content/faq');
 
+function getPostFiles() {
+  return fs.readdirSync(postsDirectory, { withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.endsWith('.md'))
+    .map(entry => entry.name);
+}
+
 function normalizeVideo(video) {
   if (!video) return null;
 
@@ -102,7 +108,7 @@ export function normalizePostMetadata(data = {}) {
 
 export function getSortedPostsData() {
   // Get file names under /content/faq
-  const fileNames = fs.readdirSync(postsDirectory);
+  const fileNames = getPostFiles();
   const allPostsData = fileNames.map((fileName) => {
     // Remove ".md" from file name to get slug
     const slug = fileName.replace(/\.md$/, '');
@@ -145,7 +151,7 @@ export function getSortedPostsData() {
 }
 
 export function getAllPostSlugs() {
-  const fileNames = fs.readdirSync(postsDirectory);
+  const fileNames = getPostFiles();
   return fileNames.map((fileName) => {
     return {
       params: {
@@ -156,7 +162,10 @@ export function getAllPostSlugs() {
 }
 
 export async function getPostData(slug) {
-  const fullPath = path.join(postsDirectory, `${slug}.md`);
+  // 列表、预渲染和详情页只接受相同的 Markdown 文件。其他读写和解析错误仍需上报。
+  const fileName = `${slug}.md`;
+  if (!getPostFiles().includes(fileName)) return null;
+  const fullPath = path.join(postsDirectory, fileName);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
 
   // Use gray-matter to parse the post metadata section

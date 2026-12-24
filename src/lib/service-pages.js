@@ -10,8 +10,9 @@ export const SERVICE_PAGES = [
     directAnswer:
       '遥控器按了没反应，不一定是电机坏了。应先检查电池、遥控器指示灯、接收器供电和控制器状态；新遥控器还要核对频率、芯片及编码方式。能修复或重新配码的，不会直接建议整套更换。',
     published: '2026-08-04',
-    updated: '2026-11-13',
+    updated: '2026-12-24',
     relatedFaqs: [
+      { href: '/faq/remote-failure', label: '卷帘门遥控器按了没反应，先查什么？' },
       {
         href: '/faq/phone-app-433mhz-roller-door',
         label: '手机装个APP，能开卷帘门吗？',
@@ -110,8 +111,10 @@ export const SERVICE_PAGES = [
     directAnswer:
       '电机嗡响、无反应或行程不准，需要把供电、控制器、电容、刹车、门体负载和上下限位分开检查。限位跑偏可以调试；电容、线路或刹车故障可按实际情况维修；确认电机本体损坏后再更换。',
     published: '2026-08-04',
-    updated: '2026-12-22',
+    updated: '2026-12-24',
     relatedFaqs: [
+      { href: '/faq/motor-humming', label: '电机嗡嗡响却不转，是什么原因？' },
+      { href: '/faq/auto-rebound', label: '卷帘门下降后又回弹，怎么处理？' },
       {
         href: '/faq/roller-door-obstacle-damage',
         label: '卷帘门顶住东西，会怎么样？',
@@ -211,9 +214,14 @@ export const SERVICE_PAGES = [
     description:
       '枣强县城及周边乡镇卷帘门上门维修，处理门体卡住、帘片脱槽、导轨变形、弹簧断裂、门轴和传动部件故障，并提供安装与保养建议。',
     directAnswer:
-      '卷帘门卡住、歪斜或脱槽时不要强拉、强按。先停止运行并清理可见异物，再观察帘片、导轨、门轴和弹簧状态。门体较重，涉及弹簧、门轴、电机或高位拆装时应由专业人员处理。',
+      '卷帘门卡住、歪斜或脱槽时先停用，让人离开门下。从侧面看门底是否顶住东西、帘片有没有脱槽。不要强拉门体或挪动支撑门帘的物品，涉及弹簧、门轴、电机或高位拆装时应由专业人员处理。',
     published: '2026-08-04',
-    updated: '2026-08-04',
+    updated: '2026-12-24',
+    relatedFaqs: [
+      { href: '/faq/door-stuck', label: '卷帘门卡住下不来，先看哪里？' },
+      { href: '/faq/rail-rust', label: '导轨生锈变形，还能继续用吗？' },
+      { href: '/faq/spring-broken', label: '卷帘门弹簧断了，可以自己换吗？' },
+    ],
     heroImage: {
       src: '/images/cases/hualian-south-industrial-roller-door/door-overview.webp',
       alt: '枣强门市工业卷帘门现场维修全景',

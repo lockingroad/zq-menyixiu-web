@@ -3,9 +3,11 @@
 import { useState, useEffect } from 'react';
 import { BRAND_NAME, PHONE } from '@/lib/config';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const isHome = usePathname() === '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -21,9 +23,9 @@ export default function Header() {
           <span>{BRAND_NAME}</span>
         </Link>
         <div className="header-actions">
-          <nav className="header-nav" aria-label="首页内容导航">
-            <Link href="/#knowledge">常见故障</Link>
-            <Link href="/#cases">真实案例</Link>
+          <nav className="header-nav" aria-label="主导航">
+            <Link href={isHome ? '/#knowledge' : '/faq'}>常见故障</Link>
+            <Link href={isHome ? '/#cases' : '/cases'}>真实案例</Link>
             <Link href="/#services">主营服务</Link>
           </nav>
           <a href={`tel:${PHONE}`} className="btn-call" id="header-call-btn">

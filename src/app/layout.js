@@ -37,7 +37,7 @@ export const metadata = {
     images: [{ url: '/images/logo.jpg' }],
   },
   icons: {
-    icon: '/images/logo.jpg',
+    icon: '/favicon.ico',
   },
   other: {
     'baidu-site-verification': 'codeva-aJGTvIXgvj',

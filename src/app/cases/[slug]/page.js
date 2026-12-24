@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import RelatedFaqs from '@/components/RelatedFaqs';
 import {
   BRAND_NAME,
   PHONE,
@@ -228,6 +229,7 @@ export default async function CaseDetailPage({ params }) {
             <section className="case-detail-section case-detail-note">
               <h2>{repairCase.safetyTitle || '卷帘门故障时怎么处理？'}</h2>
               <p>{repairCase.safetyText}</p>
+              <RelatedFaqs links={repairCase.relatedFaqs} />
             </section>
 
             {repairCase.douyinUrl && (

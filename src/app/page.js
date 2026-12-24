@@ -102,7 +102,7 @@ export default function Home() {
           <div className="home-faq-list">
             {homePosts.map(({ slug, title, excerpt, video }, index) => (
               <Link href={`/faq/${slug}`} key={slug} className="home-faq-item">
-                <span className="home-faq-number">0{index + 1}</span>
+                <span className="home-faq-number">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <div className="home-faq-title-row">
                     <h3>{title}</h3>

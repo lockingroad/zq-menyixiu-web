@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import RelatedFaqs from '@/components/RelatedFaqs';
 import {
   BRAND_NAME,
   PHONE,
@@ -206,15 +207,6 @@ export default async function ServicePage({ params }) {
               <strong>{service.videoGuide.linkText} <span aria-hidden="true">→</span></strong>
             </div>
           </Link>
-          {service.relatedFaqs?.length > 0 && (
-            <nav className="container" aria-label="相关故障视频" style={{ marginTop: '24px' }}>
-              {service.relatedFaqs.map((faq) => (
-                <p key={faq.href}>
-                  <Link href={faq.href} style={{ color: 'var(--color-primary)' }}>{faq.label} →</Link>
-                </p>
-              ))}
-            </nav>
-          )}
         </section>
       )}
 
@@ -285,6 +277,7 @@ export default async function ServicePage({ params }) {
             <p className="section-kicker">常见问题</p>
             <h2>{service.name} FAQ</h2>
             <p>以下回答用于初步判断，现场结果以实际检测为准。</p>
+            <RelatedFaqs links={service.relatedFaqs} />
           </header>
           <div className="service-faq-list">
             {service.faqs.map((faq, index) => (

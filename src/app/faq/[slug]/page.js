@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getAllPostSlugs, getPostData } from '@/lib/markdown';
 import {
   BRAND_NAME,
@@ -28,12 +29,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const postData = await getPostData(slug);
+  if (!postData) return {};
   const pagePath = `/faq/${slug}`;
   const posterUrl = toAbsoluteUrl(postData.poster);
   const videoUrl = toAbsoluteUrl(postData.video?.src);
 
   return {
-    title: `${postData.title} - 枣强卷帘门维修`,
+    title: postData.seoTitle || `${postData.title} - 枣强卷帘门维修`,
     description: postData.excerpt,
     // 每篇 FAQ 的规范链接指向自身，便于 Google 独立收录
     alternates: {
@@ -53,7 +55,7 @@ export async function generateMetadata({ params }) {
             height: postData.video?.height || 1280,
             alt: postData.video?.title || postData.title,
           }]
-        : undefined,
+        : [{ url: '/images/logo.jpg', width: 455, height: 455, alt: `${BRAND_NAME}标志` }],
       videos: videoUrl
         ? [{
             url: videoUrl,
@@ -69,6 +71,7 @@ export async function generateMetadata({ params }) {
 export default async function Post({ params }) {
   const { slug } = await params;
   const postData = await getPostData(slug);
+  if (!postData) notFound();
   const pageUrl = `${SITE_URL}/faq/${slug}`;
   // 去掉 excerpt 末尾省略号，作直答与 schema 文本
   const directAnswer = String(postData.directAnswer || postData.excerpt || '').replace(/…+$/, '').trim();

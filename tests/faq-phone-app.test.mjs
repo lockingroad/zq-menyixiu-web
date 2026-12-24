@@ -42,12 +42,13 @@ test('首页、服务页和旧FAQ提供入口，站点地图反映本次发布�
   assert.equal(HOME_FAQ_SLUGS[0], slug);
   const service = getServicePageBySlug('remote-control-repair');
   assert.ok(service.relatedFaqs.some(faq => faq.href === `/faq/${slug}`));
-  assert.ok((await getPostData('remote-failure')).contentHtml.includes(`/faq/${slug}`));
+  const previous = await getPostData('remote-failure');
+  assert.ok(previous.contentHtml.includes(`/faq/${slug}`));
   const post = await getPostData(slug);
   assert.equal(post.relatedService.href, '/services/remote-control-repair');
   assert.match(post.contentHtml, /\/faq\/remote-failure/);
   const routes = getSiteRoutes();
-  for (const path of [`/faq/${slug}`, '/faq/remote-failure', '/services/remote-control-repair']) {
-    assert.equal(routes.find(route => route.path === path).lastModified, '2026-11-13');
-  }
+  assert.equal(routes.find(route => route.path === `/faq/${slug}`).lastModified, '2026-11-13');
+  assert.equal(routes.find(route => route.path === '/faq/remote-failure').lastModified, previous.updated);
+  assert.equal(routes.find(route => route.path === '/services/remote-control-repair').lastModified, service.updated);
 });

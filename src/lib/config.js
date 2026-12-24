@@ -337,6 +337,11 @@ export const repairCases = [
   // —— 2026-07-20 ~ 07-26 ——
   {
     slug: 'xintiandi-underground-garage-tubular-motor',
+    updated: '2026-12-24',
+    relatedFaqs: [
+      { href: '/faq/remote-failure', label: '遥控器按了没反应，怎么区分遥控器和门机故障？' },
+      { href: '/faq/motor-humming', label: '如果能听见嗡嗡声，电机为什么不转？' },
+    ],
     featured: true,
     badges: ['新案例', '图文实拍'],
     date: '2026-07-26',
@@ -561,6 +566,11 @@ export const repairCases = [
   },
   {
     slug: 'hualian-south-industrial-roller-door',
+    updated: '2026-12-24',
+    relatedFaqs: [
+      { href: '/faq/roller-door-obstacle-motor-spinning', label: '门底顶住车后电机还在空转，怎么办？' },
+      { href: '/faq/motor-humming', label: '电机只嗡嗡响、不转，和空转有什么区别？' },
+    ],
     featured: true,
     badges: ['新案例', '图文实拍'],
     date: '2026-06-07',
