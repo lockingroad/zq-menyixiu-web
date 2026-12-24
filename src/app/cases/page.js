@@ -38,7 +38,7 @@ function CaseCard({ item }) {
         📍 {item.location} · 📅 {item.date}
       </div>
       <p>{item.desc}</p>
-      {item.slug && <span className="case-feed-detail-link">查看图文详情 →</span>}
+      {item.slug && <span className="case-feed-detail-link">{item.images?.length ? '查看图文详情' : '查看维修记录与故障解读'} →</span>}
     </>
   );
 

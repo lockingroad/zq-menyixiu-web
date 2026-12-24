@@ -10,6 +10,7 @@ import {
   SERVICE_RESPONSE_NOTE,
   SERVICE_RESPONSE_TEXT,
   serviceAreas,
+  detailedRepairCases,
 } from '@/lib/config';
 import { SERVICE_PAGES, getServicePageBySlug } from '@/lib/service-pages';
 
@@ -37,8 +38,8 @@ export async function generateMetadata({ params }) {
       title: service.title,
       description: service.description,
       images: [{
-        url: service.heroImage.src,
-        alt: service.heroImage.alt,
+        url: service.heroImage?.src || '/images/logo.jpg',
+        alt: service.heroImage?.alt || BRAND_NAME,
       }],
     },
   };
@@ -53,7 +54,15 @@ export default async function ServicePage({ params }) {
   const pageUrl = `${SITE_URL}/services/${service.slug}`;
   const serviceId = `${pageUrl}#service`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
-  const relatedServices = SERVICE_PAGES.filter((item) => item.slug !== service.slug);
+  const relatedServices = service.relatedServices.map(getServicePageBySlug);
+  const relatedCases = detailedRepairCases.filter(item =>
+    item.serviceSlug === service.slug && service.evidence?.href !== `/cases/${item.slug}`
+  );
+  const sources = [
+    service.evidence,
+    service.videoGuide,
+    ...relatedCases.map(item => ({ title: item.title, href: `/cases/${item.slug}` })),
+  ].filter(Boolean);
   const promiseText = [SERVICE_RESPONSE_TEXT, ...SERVICE_PROMISES].join(' · ');
 
   const jsonLd = {
@@ -75,7 +84,7 @@ export default async function ServicePage({ params }) {
         serviceType: service.name,
         description: service.description,
         url: pageUrl,
-        image: `${SITE_URL}${service.heroImage.src}`,
+        image: service.heroImage ? `${SITE_URL}${service.heroImage.src}` : undefined,
         provider: { '@id': `${SITE_URL}/#business` },
         areaServed: serviceAreas.map((area) => ({
           '@type': 'AdministrativeArea',
@@ -89,28 +98,19 @@ export default async function ServicePage({ params }) {
             contactType: 'customer service',
           },
         },
-        subjectOf: [
-          {
-            '@type': 'CreativeWork',
-            name: service.evidence.title,
-            url: `${SITE_URL}${service.evidence.href}`,
-          },
-          ...(service.videoGuide
-            ? [{
-                '@type': 'CreativeWork',
-                name: service.videoGuide.title,
-                url: `${SITE_URL}${service.videoGuide.href}`,
-              }]
-            : []),
-        ],
+        subjectOf: sources.length ? sources.map(source => ({
+          '@type': 'CreativeWork',
+          name: source.title,
+          url: `${SITE_URL}${source.href}`,
+        })) : undefined,
       },
       {
         '@type': 'FAQPage',
         '@id': `${pageUrl}#faq`,
         datePublished: service.published,
         dateModified: service.updated,
-        lastReviewed: service.updated,
-        reviewedBy: { '@type': 'Person', name: '刘金灿' },
+        lastReviewed: service.reviewer ? service.updated : undefined,
+        reviewedBy: service.reviewer ? { '@type': 'Person', name: service.reviewer } : undefined,
         breadcrumb: { '@id': breadcrumbId },
         about: { '@id': serviceId },
         mainEntity: service.faqs.map((faq) => ({
@@ -132,39 +132,51 @@ export default async function ServicePage({ params }) {
       <section
         className="service-hero"
         id="hero"
-        style={{ '--service-hero-position': service.heroImage.position }}
+        style={{ '--service-hero-position': service.heroImage?.position }}
       >
-        <Image
-          className="service-hero-image"
-          src={service.heroImage.src}
-          alt={service.heroImage.alt}
-          fill
-          priority
-          sizes="100vw"
-        />
+        {service.heroImage && (
+          <Image
+            className="service-hero-image"
+            src={service.heroImage.src}
+            alt={service.heroImage.alt}
+            fill
+            priority
+            sizes="100vw"
+          />
+        )}
         <div className="service-hero-overlay" />
-        <div className="container service-hero-inner">
-          <nav className="service-breadcrumb" aria-label="面包屑">
-            <Link href="/">首页</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/#services">主营服务</Link>
-            <span aria-hidden="true">/</span>
-            <span>{service.name}</span>
-          </nav>
-          <p className="service-hero-brand">{BRAND_NAME}</p>
-          <p className="service-hero-kicker">{service.eyebrow}</p>
-          <h1>{service.title}</h1>
-          <p className="service-hero-summary">{service.description}</p>
-          <p className="service-hero-promise">{promiseText}</p>
-          <p className="service-hero-note">{SERVICE_RESPONSE_NOTE}。</p>
-          <div className="service-hero-actions">
-            <a href={`tel:${PHONE}`} className="btn-hero-primary">
-              拨打 {PHONE_DISPLAY}
-            </a>
-            <a href="#service-answer" className="btn-hero-secondary">
-              先看故障判断 <span aria-hidden="true">↓</span>
-            </a>
+        <div className={`container service-hero-inner${service.brief ? ' service-hero-with-brief' : ''}`}>
+          <div>
+            <nav className="service-breadcrumb" aria-label="面包屑">
+              <Link href="/">首页</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/#services">主营服务</Link>
+              <span aria-hidden="true">/</span>
+              <span>{service.name}</span>
+            </nav>
+            <p className="service-hero-brand">{BRAND_NAME}</p>
+            <p className="service-hero-kicker">{service.eyebrow}</p>
+            <h1>{service.title}</h1>
+            <p className="service-hero-summary">{service.description}</p>
+            <p className="service-hero-promise">{promiseText}</p>
+            <p className="service-hero-note">{SERVICE_RESPONSE_NOTE}。</p>
+            <div className="service-hero-actions">
+              <a href={`tel:${PHONE}`} className="btn-hero-primary">
+                拨打 {PHONE_DISPLAY}
+              </a>
+              <a href="#service-answer" className="btn-hero-secondary">
+                {service.installationOnly ? '先看安装条件' : '先看故障判断'} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
+          {service.brief && (
+            <aside className="service-brief" aria-label="联系前准备">
+              <h2>来电时请说清这三点</h2>
+              <ol>
+                {service.brief.map(item => <li key={item}>{item}</li>)}
+              </ol>
+            </aside>
+          )}
         </div>
       </section>
 
@@ -172,7 +184,7 @@ export default async function ServicePage({ params }) {
         <div className="container service-section-layout">
           <header className="service-section-heading">
             <p className="section-kicker">直接回答</p>
-            <h2>先判断问题在哪一段</h2>
+            <h2>{service.answerHeading || '先判断问题在哪一段'}</h2>
           </header>
           <div className="service-answer-content">
             <p className="service-answer-lead">{service.directAnswer}</p>
@@ -233,8 +245,8 @@ export default async function ServicePage({ params }) {
         <div className="container service-section-layout">
           <header className="service-section-heading">
             <p className="section-kicker">处理流程</p>
-            <h2>从现象到复测</h2>
-            <p>先定位，再处理，避免只换配件却没有解决真正故障。</p>
+            <h2>{service.installationOnly ? '从选型到试用' : '从现象到复测'}</h2>
+            <p>{service.installationOnly ? '先核对原门和锁体尺寸，装好后由住户亲自试用。' : '先定位，再处理，避免只换配件却没有解决真正故障。'}</p>
           </header>
           <ol className="service-process-list">
             {service.process.map((step, index) => (
@@ -250,26 +262,47 @@ export default async function ServicePage({ params }) {
         </div>
       </section>
 
-      <section className="section service-evidence-section">
-        <div className="container service-evidence">
-          <div className="service-evidence-image">
-            <Image
-              src={service.evidence.image.src}
-              alt={service.evidence.image.alt}
-              fill
-              sizes="(min-width: 768px) 52vw, 100vw"
-            />
+      {service.evidence && (
+        <section className="section service-evidence-section">
+          <div className="container service-evidence">
+            <div className="service-evidence-image">
+              <Image
+                src={service.evidence.image.src}
+                alt={service.evidence.image.alt}
+                fill
+                sizes="(min-width: 768px) 52vw, 100vw"
+              />
+            </div>
+            <div className="service-evidence-content">
+              <p className="section-kicker">{service.evidence.label}</p>
+              <h2>{service.evidence.title}</h2>
+              <p>{service.evidence.description}</p>
+              <Link href={service.evidence.href}>
+                {service.evidence.linkText} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
-          <div className="service-evidence-content">
-            <p className="section-kicker">{service.evidence.label}</p>
-            <h2>{service.evidence.title}</h2>
-            <p>{service.evidence.description}</p>
-            <Link href={service.evidence.href}>
-              {service.evidence.linkText} <span aria-hidden="true">→</span>
-            </Link>
+        </section>
+      )}
+
+      {relatedCases.length > 0 && (
+        <section className="section service-case-list">
+          <div className="container">
+            <p className="section-kicker">本地上门记录</p>
+            <h2>枣强的{service.name}案例</h2>
+            <div className="case-feed-grid">
+              {relatedCases.map(item => (
+                <Link key={item.slug} className="case-feed-card case-feed-card--linked" href={`/cases/${item.slug}`}>
+                  <p className="cases-card-meta">{item.location} · {item.date}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <span className="case-feed-detail-link">查看维修详情 →</span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section service-faq-section" id="service-faq">
         <div className="container service-section-layout">
@@ -310,7 +343,7 @@ export default async function ServicePage({ params }) {
         <div className="container service-final-cta-inner">
           <div>
             <p className="section-kicker">枣强本地师傅</p>
-            <h2>先说明门体和故障现象，再安排处理</h2>
+            <h2>{service.installationOnly ? '说清门型和新锁型号，预约上门安装' : '先说明门体和故障现象，再安排处理'}</h2>
             <p>{SERVICE_RESPONSE_TEXT}，{SERVICE_RESPONSE_NOTE}。</p>
           </div>
           <a href={`tel:${PHONE}`} className="btn-hero-primary">

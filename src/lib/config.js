@@ -55,6 +55,21 @@ export const repairCases = [
     tag: '道闸杆',
     location: '新祥小区',
     title: '道闸主板电容烧毁更换',
+    slug: 'xinxiang-barrier-board',
+    published: '2026-12-24',
+    serviceSlug: 'barrier-gate-repair',
+    notes: [
+      {
+        title: '杆不动，先分清车辆识别和道闸动作',
+        text: '这次现场查到损坏的部件在道闸主板上。小区入口还有另一种常见情况，车辆到达后屏幕没有识别出车牌。两种情况在司机看来都是杆没抬起来，报给物业时最好把屏幕提示和杆的动作分开说。',
+      },
+      {
+        title: '两个元件损坏，为什么没换整套道闸？',
+        text: '新祥小区这次只更换了主板上确认损坏的两颗电容，原设备恢复启停。其他道闸即使症状相同，也要先检查控制信号、供电、板件和传动部分，再决定能否单独维修。',
+      },
+    ],
+    safetyTitle: '车辆还在杆下，现场先做什么？',
+    safetyText: '提醒值守人员暂停该车道通行，引导后车改道。不要用手抬杆，也别让人站在杆下配合试机。可以记录出入口方向、设备提示和发生时间。',
     desc: '新祥小区东区反映道闸无法正常起落。上门检查为主板两颗电容烧毁，单独更换电容后道闸恢复启停。',
   },
   {
@@ -139,6 +154,25 @@ export const repairCases = [
     tag: '车库门',
     location: '新祥小区',
     title: '车库门两侧导轨损坏更换',
+    slug: 'xinxiang-garage-guides',
+    published: '2026-12-24',
+    serviceSlug: 'garage-door-repair',
+    relatedFaqs: [
+      { href: '/faq/rail-rust', label: '导轨生锈和变形，哪些情况需要换轨？' },
+      { href: '/faq/door-stuck', label: '门卡在半空，先做什么？' },
+    ],
+    notes: [
+      {
+        title: '为什么换完导轨还要校准？',
+        text: '这扇车库门的两侧导轨都受损，门体沿着轨道走时受到阻碍。换上新轨道后，还要让两边的间距和走向适合原门体。只看一边装得直，不能判断整扇门上下走得顺不顺。',
+      },
+      {
+        title: '同样卡门，另一户处理的是轴承',
+        text: '东城雅郡另有一扇车库门，卡门时伴随异响、两边高度不一致。那次检查发现轴承损坏，更换并调平后运行平稳。判断是否要换轨道，要结合损坏位置和门轴状态。',
+      },
+    ],
+    safetyTitle: '门边变形，拍哪里能说明问题？',
+    safetyText: '在门外安全位置拍下两侧门边、底部和地面的相对位置。再说明之前有没有碰撞、刮擦声集中在哪一侧。不用把门开到损坏处演示。',
     desc: '业主反映车库门边导轨损坏、运行受阻。现场更换两侧门边导轨并校准，门体升降恢复顺畅。',
   },
   {
@@ -235,6 +269,8 @@ export const repairCases = [
   // —— 2026-08-29 ——
   {
     slug: 'zaoqiang-fourth-school-retractable-gate',
+    seoTitle: '枣强第四中学伸缩门跑偏维修｜枣强门壹修',
+    serviceSlug: 'retractable-gate-repair',
     featured: true,
     badges: ['新案例', '图文实拍'],
     date: '2026-08-29',
@@ -286,6 +322,8 @@ export const repairCases = [
   // —— 2026-08-23 ——
   {
     slug: 'courtyard-sliding-gate-motor-repair',
+    seoTitle: '枣强庭院平移门电机拆修记录｜枣强门壹修',
+    relatedCase: 'hualian-south-industrial-roller-door',
     featured: true,
     badges: ['新案例', '图文实拍'],
     date: '2026-08-23',
@@ -337,6 +375,7 @@ export const repairCases = [
   // —— 2026-07-20 ~ 07-26 ——
   {
     slug: 'xintiandi-underground-garage-tubular-motor',
+    serviceSlug: 'garage-door-repair',
     updated: '2026-12-24',
     relatedFaqs: [
       { href: '/faq/remote-failure', label: '遥控器按了没反应，怎么区分遥控器和门机故障？' },
@@ -421,6 +460,24 @@ export const repairCases = [
     tag: '门市门',
     location: '材料街',
     title: '门市卷帘门弹簧折断更换',
+    slug: 'cailiaojie-manual-spring',
+    published: '2026-12-24',
+    serviceSlug: 'roller-door-repair',
+    relatedFaqs: [
+      { href: '/faq/spring-broken', label: '弹簧断了为什么不能自己拆？' },
+    ],
+    notes: [
+      {
+        title: '拉不动的门，弹力去了哪儿？',
+        text: '材料街店主反映卷帘门失去弹力，现场确认弹簧已经折断。平时开门时，弹簧能分担一部分门帘重量，失去助力后，原来能轻松拉起的门就会变得很沉。',
+      },
+      {
+        title: '换好弹簧后还要看什么？',
+        text: '这次更换新簧后又调整了门体平衡，收放才恢复轻便。检修这类手动门，既要看拉起时费不费力，也要留意放下时会不会突然加快、两头是否平齐。',
+      },
+    ],
+    safetyTitle: '门市要营业，能先找人把门抬起来吗？',
+    safetyText: '不要多人硬抬或在门下临时支撑。先隔开门口，改走其他安全通道。告诉师傅门现在离地多高、能否从其他入口接近门内侧。',
     desc: '店主反映门市卷帘门拉不动、弹力失效。现场判断为弹簧折断，更换新簧并调平衡后，门体收放轻便顺畅。',
   },
   {
@@ -443,6 +500,25 @@ export const repairCases = [
     tag: '控制器',
     location: '佳润花园小区',
     title: '车库门遥控没反应修控制器',
+    slug: 'jiarun-garage-controller-fuse',
+    published: '2026-12-24',
+    serviceSlug: 'remote-control-repair',
+    relatedCase: 'xintiandi-underground-garage-tubular-motor',
+    relatedFaqs: [
+      { href: '/faq/remote-failure', label: '只有一把遥控器失灵，先查什么？' },
+    ],
+    notes: [
+      {
+        title: '为什么按遥控器没反应，查到了控制盒？',
+        text: '遥控器负责发出指令，接收和控制部分还需要正常供电。这次检修发现控制器保险已经烧断，检测线路并更换保险后，遥控和车库门恢复正常。',
+      },
+      {
+        title: '同样没反应，什么时候才需要换电机？',
+        text: '新天地地下车库的另一扇门也没有升降动作，师傅检查供电、控制和驱动状态后才确认管状电机损坏。能否保留原电机，取决于故障究竟出在哪一段。',
+      },
+    ],
+    safetyTitle: '发现保险烧断，可以自己接通吗？',
+    safetyText: '不要自行开盖、短接保险或换用更大规格。报修时说明之前有没有跳闸、进水或焦味，以及其他遥控器和墙壁开关原来的反应。',
     desc: '业主反映按遥控车库门完全没反应。检查为控制器保险烧断，更换保险并检测线路后，遥控响应与门体运行恢复正常。',
   },
   {
@@ -541,6 +617,25 @@ export const repairCases = [
     tag: '车库门',
     location: '康欣国际',
     title: '铺砖后车库门关不到位',
+    slug: 'kangxin-garage-floor-level',
+    published: '2026-12-24',
+    serviceSlug: 'garage-door-repair',
+    relatedFaqs: [
+      { href: '/faq/auto-rebound', label: '碰地又升起来和留缝有什么区别？' },
+      { href: '/faq/roller-door-limit-adjustment', label: '卷帘门的上下限位管什么？' },
+    ],
+    notes: [
+      {
+        title: '门没有换，为什么原来的位置不合适了？',
+        text: '康欣国际这户刚铺过地板砖，地面比原来高了一截。门机仍按原来的行程启停，门底和新地面的相对位置已经改变。现场重新标定了上下限位，车库门恢复正常启停。',
+      },
+      {
+        title: '装修后关不严，先看整条缝还是一头有缝',
+        text: '一头已经着地、另一头还悬着，要同时看地面坡度、底梁和两侧导向。整扇门停住和触地后又上升，也要分开描述。这个案例只记录了铺砖后关不到位，不能把所有留缝都按相同办法处理。',
+      },
+    ],
+    safetyTitle: '报修时怎样说清地面的变化？',
+    safetyText: '说明最近铺的是整间车库还是门口一段，是否加过门槛或坡道。人在门侧安全位置拍清地面与门底即可，不要把手或尺子伸到门下。',
     desc: '业主刚铺完地板砖，地面抬高了一截，车库门按原限位关不到位。上门重新标定上下限位，门体启停归位正常。',
   },
   {
@@ -566,6 +661,7 @@ export const repairCases = [
   },
   {
     slug: 'hualian-south-industrial-roller-door',
+    serviceSlug: 'roller-door-repair',
     updated: '2026-12-24',
     relatedFaqs: [
       { href: '/faq/roller-door-obstacle-motor-spinning', label: '门底顶住车后电机还在空转，怎么办？' },
@@ -663,6 +759,22 @@ export const repairCases = [
     tag: '伸缩门',
     location: '火车站货场',
     title: '电动伸缩门雨天突然停转',
+    slug: 'freight-yard-gate-rain',
+    published: '2026-12-24',
+    serviceSlug: 'retractable-gate-repair',
+    relatedCase: 'zaoqiang-fourth-school-retractable-gate',
+    notes: [
+      {
+        title: '暴雨和停门的先后顺序有用吗？',
+        text: '这次火车站货场的伸缩门在暴雨天突然停转，现场发现电机控制线路板进水烧毁。更换线路板后，伸缩门恢复运行。报修时说清是雨中停转，还是雨后第一次开门就没动，有助于确定检查重点。',
+      },
+      {
+        title: '同样是伸缩门，完全停转和走偏怎么区分？',
+        text: '停转时要了解机头有没有动作、现场有无积水和断电迹象。门还能走、越走越偏，则还要看轮子、行走路线和控制部分。枣强第四中学有一例走偏故障，处理的是机头内的电子元件。',
+      },
+    ],
+    safetyTitle: '雨停了能不能重新送电试试？',
+    safetyText: '外壳干了不能说明内部可以安全通电。怀疑进水时让人车远离机头和积水区域，暂停使用，由有资质的人员检查供电和设备后再恢复运行。',
     desc: '暴雨天货场电动伸缩门突然停转。现场检查为电机控制线路板进水烧毁，更换线路板后伸缩门恢复正常伸缩运行。',
   },
   {
@@ -782,6 +894,16 @@ export const services = [
     icon: '🏭',
     title: '工业卷帘门维修安装',
     desc: '厂区、车间大型工业卷帘门安装与维修，处理门体卡住、下降留缝、电机无力等高频问题。',
+  },
+  {
+    icon: '🚙',
+    title: '车库门维修安装',
+    desc: '地下车库和自建车库门安装维修，检查遥控无响应、升降卡顿、导轨损坏和关门不到位。',
+  },
+  {
+    icon: '🏫',
+    title: '电动伸缩门维修安装',
+    desc: '学校、厂区和小区出入口伸缩门安装维修，检查机头停转、门体跑偏和行走受阻。',
   },
   {
     icon: '🍔',

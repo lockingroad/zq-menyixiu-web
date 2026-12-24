@@ -90,6 +90,8 @@ npm run start
 
 首页结构本身位于 `src/app/page.js`。
 
+独立服务页由 `src/lib/service-pages.js` 维护。首屏有对应实拍时使用 `heroImage`，没有时在 `brief` 列出三项来电前需要确认的信息。`relatedServices` 填关联服务的 slug，`relatedFaqs` 只放与该门型有关的故障文章。新增服务后同步更新 `public/llms.txt`。
+
 新增真实维修记录时按[添加维修案例说明](docs/添加维修案例说明.md)核对地点、图片及公开字段。
 
 ### 2. 修改 FAQ 知识库
@@ -119,6 +121,13 @@ FAQ 内容来自 `content/faq/*.md`。每篇文章使用 Markdown 编写，并�
 - `/services/remote-control-repair`：遥控器与控制器维修
 - `/services/motor-limit-repair`：电机与限位维修
 - `/services/roller-door-repair`：卷帘门维修
+- `/services/garage-door-repair` 提供车库门安装维修说明
+- `/services/retractable-gate-repair` 介绍电动伸缩门检修与安装
+- `/services/barrier-gate-repair` 介绍道闸和车牌识别调试
+- `/services/security-door-repair` 介绍防盗门安装维修
+- `/services/smart-lock-installation` 说明智能锁安装条件
+- `/services/access-control-repair` 介绍门禁和磁吸锁检修
+- `/cases` 按地点列出上门记录，带 `slug` 的记录在 `/cases/[slug]` 有详情页
 
 ## 部署
 

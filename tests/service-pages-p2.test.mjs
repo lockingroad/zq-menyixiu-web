@@ -17,10 +17,14 @@ function readProjectFile(relativePath) {
   return readFileSync(`${projectRoot}/${relativePath}`, 'utf8');
 }
 
-test('P2 提供三个独立且内容完整的服务页', () => {
+test('不同门型、锁具和出入口设备有独立且内容完整的服务页', () => {
   assert.deepEqual(
     SERVICE_PAGES.map((service) => service.slug),
-    ['remote-control-repair', 'motor-limit-repair', 'roller-door-repair'],
+    [
+      'remote-control-repair', 'motor-limit-repair', 'roller-door-repair',
+      'garage-door-repair', 'retractable-gate-repair', 'barrier-gate-repair',
+      'security-door-repair', 'smart-lock-installation', 'access-control-repair',
+    ],
   );
 
   for (const service of SERVICE_PAGES) {
@@ -33,8 +37,18 @@ test('P2 提供三个独立且内容完整的服务页', () => {
     assert.ok(service.symptoms.length >= 3);
     assert.ok(service.process.length >= 5);
     assert.ok(service.faqs.length >= 4);
-    assert.ok(existsSync(`${projectRoot}/public${service.heroImage.src}`));
-    assert.ok(existsSync(`${projectRoot}/public${service.evidence.image.src}`));
+    assert.equal(new Set(service.relatedServices).size, service.relatedServices.length);
+    for (const slug of service.relatedServices) {
+      assert.ok(slug !== service.slug && SERVICE_PAGES.some(page => page.slug === slug), slug);
+    }
+    if (service.heroImage) {
+      assert.ok(service.heroImage.alt && existsSync(`${projectRoot}/public${service.heroImage.src}`));
+    } else {
+      assert.equal(new Set(service.brief).size, 3, service.slug);
+    }
+    if (service.evidence) {
+      assert.ok(existsSync(`${projectRoot}/public${service.evidence.image.src}`));
+    }
   }
 });
 
@@ -50,7 +64,7 @@ test('服务页模板输出清晰标题、真实证据和 FAQ 结构化数据', 
   assert.match(pageSource, /service\.faqs\.map/);
 });
 
-test('首页和 Footer 提供三个服务页的可抓取入口', () => {
+test('首页和 Footer 使用统一的服务页入口', () => {
   assert.match(readProjectFile('src/app/page.js'), /SERVICE_PAGE_LINKS/);
   assert.match(readProjectFile('src/components/Footer.js'), /SERVICE_PAGE_LINKS/);
 });

@@ -2196,11 +2196,79 @@ button:focus-visible {
 
 .service-hero {
   position: relative;
+  background: var(--color-primary);
   display: flex;
   min-height: 100svh;
   align-items: center;
   overflow: hidden;
   color: var(--color-white);
+}
+
+.service-hero-with-brief {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.service-brief {
+  padding: var(--space-6);
+  background: var(--color-bg);
+  color: var(--color-primary-dark);
+  border-radius: var(--radius-lg);
+}
+
+.service-brief h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-xl);
+}
+
+.service-brief ol {
+  list-style: decimal-leading-zero;
+  padding-left: 2rem;
+}
+
+.service-brief li {
+  padding: var(--space-3) 0 var(--space-3) var(--space-2);
+  line-height: 1.65;
+}
+
+.service-brief li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.service-brief li::marker {
+  color: var(--color-cta-dark);
+  font-weight: 800;
+}
+
+@media (min-width: 960px) {
+  .service-hero-with-brief {
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  }
+}
+
+.service-case-list h2 {
+  margin: var(--space-2) 0 var(--space-6);
+  color: var(--color-primary-dark);
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+}
+
+.service-case-list .case-feed-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.service-case-list .case-feed-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-case-list .case-feed-card h3 {
+  text-wrap: balance;
+}
+
+.service-case-list .case-feed-detail-link {
+  margin-top: auto;
+  padding-top: var(--space-4);
 }
 
 .service-hero-image {
@@ -2221,8 +2289,6 @@ button:focus-visible {
 .service-hero-inner {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: var(--container-max);
   padding-top: calc(var(--header-height) + var(--space-8));
   padding-bottom: var(--space-10);
   animation: fadeInUp 0.75s ease-out;
@@ -2290,7 +2356,7 @@ button:focus-visible {
 }
 
 .service-hero-note {
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--space-6);
   color: rgba(255, 247, 235, 0.6);
   font-size: var(--font-size-xs);
 }
@@ -2749,6 +2815,8 @@ button:focus-visible {
 
   .service-hero-actions {
     flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
   }
 
   .service-scope-list {

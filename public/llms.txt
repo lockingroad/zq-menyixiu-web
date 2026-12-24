@@ -8,6 +8,12 @@
 - [卷帘门维修](https://menyixiu.cn/services/roller-door-repair)：卡住、脱槽、弹簧、导轨和门轴故障。
 - [电机与限位维修](https://menyixiu.cn/services/motor-limit-repair)：电机不转、门体回弹和行程异常。
 - [遥控器与控制器维修](https://menyixiu.cn/services/remote-control-repair)：遥控器失灵、配码和控制器检修。
+- [车库门安装维修](https://menyixiu.cn/services/garage-door-repair)：车库门未响应、升降受阻和装修后行程检查。
+- [电动伸缩门维修](https://menyixiu.cn/services/retractable-gate-repair)：学校和厂区伸缩门行走跑偏、机头停转。
+- [道闸与车牌识别](https://menyixiu.cn/services/barrier-gate-repair)：识别放行、闸杆起落和车辆检测。
+- [防盗门安装维修](https://menyixiu.cn/services/security-door-repair)：门扇下沉、锁舌错位和开合费力。
+- [智能锁安装](https://menyixiu.cn/services/smart-lock-installation)：原门适配、锁体安装与使用指导。
+- [门禁安装维修](https://menyixiu.cn/services/access-control-repair)：单元门、读卡设备和磁吸锁检修。
 
 ## 故障与案例
 

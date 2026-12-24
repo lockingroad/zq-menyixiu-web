@@ -15,7 +15,7 @@ export function getSiteRoutes() {
     '2026-08-04',
   );
   const casesListUpdated = latestDate(
-    repairCases.map((repairCase) => repairCase.updated || repairCase.date),
+    repairCases.map((repairCase) => repairCase.updated || repairCase.published || repairCase.date),
     '2026-07-26',
   );
 
@@ -56,7 +56,7 @@ export function getSiteRoutes() {
 
   const caseRoutes = detailedRepairCases.map((repairCase) => ({
     path: `/cases/${repairCase.slug}`,
-    lastModified: repairCase.updated || repairCase.date,
+    lastModified: repairCase.updated || repairCase.published || repairCase.date,
     priority: 0.7,
     changeFrequency: 'monthly',
   }));

@@ -154,19 +154,17 @@ export default async function Post({ params }) {
         '@type': 'FAQPage',
         '@id': `${pageUrl}#faq`,
         dateModified: updatedDate,
-        lastReviewed: updatedDate,
+        lastReviewed: postData.reviewer ? updatedDate : undefined,
         reviewedBy: postData.reviewer
           ? { '@type': 'Person', name: postData.reviewer }
           : undefined,
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
-        mainEntity: faqEntries.map((faq, index) => ({
+        mainEntity: faqEntries.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: index === 0
-              ? `${faq.answer} 如需枣强本地上门维修，可联系${BRAND_NAME}刘金灿师傅，电话 ${PHONE_DISPLAY}。`
-              : faq.answer,
+            text: faq.answer,
           },
         })),
       },
